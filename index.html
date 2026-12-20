@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Aldea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at center, #262b30 0%, #0d1013 65%, #060709 100%);
+      color: #e5e7eb;
+      font-family: 'Cinzel', Georgia, serif;
+      overflow: hidden;
+      text-align: center;
+      padding: 2rem;
+    }
+    .niebla {
+      position: fixed;
+      inset: -20%;
+      background: radial-gradient(ellipse at 30% 40%, rgba(226, 232, 240, 0.12), transparent 55%),
+                  radial-gradient(ellipse at 75% 65%, rgba(148, 163, 184, 0.10), transparent 60%);
+      animation: deriva 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .frase {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(1.7rem, 4.8vw, 3.8rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      text-shadow: 0 2px 18px rgba(203, 213, 225, 0.15);
+      animation: escarcha 5s ease-in-out infinite;
+    }
+    .frase strong {
+      color: #f8fafc;
+      font-weight: 900;
+    }
+    @keyframes escarcha {
+      0%, 100% {
+        opacity: 0.82;
+        transform: scale(0.99);
+        filter: drop-shadow(0 0 0 transparent);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.02);
+        filter: drop-shadow(0 0 22px rgba(226, 232, 240, 0.45));
+      }
+    }
+    @keyframes deriva {
+      0% { transform: translate3d(-2%, -1%, 0); }
+      100% { transform: translate3d(2%, 2%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="niebla"></div>
+  <h1 class="frase">Lo que la <strong>nieve</strong> oculta, la <strong>aldea</strong> lo reclama</h1>
+</body>
+</html>
